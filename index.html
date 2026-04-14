@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Health</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; padding: 20px; }
+        .card { background: #2d2d2d; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+        pre { background: #000; padding: 10px; overflow-x: auto; font-size: 12px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Network Health Dashboard</h1>
+    <button onclick="checkHealth()">Rodar Testes</button>
+    
+    <div id="results">
+        <div class="card"><h3>Ping</h3><pre id="ping">Aguardando...</pre></div>
+        <div class="card"><h3>DNS</h3><pre id="dns">Aguardando...</pre></div>
+        <div class="card"><h3>Traceroute</h3><pre id="traceroute">Aguardando...</pre></div>
+    </div>
+
+    <script>
+        async function checkHealth() {
+            const btn = document.querySelector('button');
+            btn.innerText = "Carregando...";
+            try {
+                const response = await fetch('http://<IP_DO_PI>:5000/api/health');
+                const data = await response.json();
+                document.getElementById('ping').innerText = data.ping;
+                document.getElementById('dns').innerText = data.dns;
+                document.getElementById('traceroute').innerText = data.traceroute;
+            } catch (error) {
+                alert("Erro ao conectar na API");
+            }
+            btn.innerText = "Rodar Testes";
+        }
+    </script>
+</body>
+</html>
